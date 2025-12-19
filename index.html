@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>REEDIHYAH - Fixed Carousel Modular</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+      /* CSS MINIMAL (HANYA UNTUK FUNGSI TRACK DAN DOT) */
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        height: 100%;
+        width: 100%;
+        overflow-x: hidden;
+        font-family: sans-serif;
+      }
+
+      /* TRACK (MENGAMBIL 100% LEBAR DAN TINGGI CONTAINER) */
+      .carousel-track {
+        display: flex;
+        width: 100%;
+        /* ✅ KOREKSI UTAMA: Mengambil tinggi dari kontainer Tailwind (h-[90vh]/h-[60vh]) */
+        height: 100%;
+        overflow-x: hidden;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      /* SLIDE (MENGAMBIL 100% LEBAR VIEWPORT dan TINGGI CONTAINER) */
+      .carousel-slide {
+        flex: 0 0 100vw;
+        /* ✅ KOREKSI UTAMA: Mengambil tinggi dari kontainer Tailwind (h-[90vh]/h-[60vh]) */
+        height: 100%;
+        scroll-snap-align: start;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        color: white;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        font-size: 2em;
+        background-position: center;
+      }
+
+      /* INDIKATOR DOT */
+      .indicator-dot {
+        height: 10px;
+        width: 10px;
+        background-color: rgba(255, 255, 255, 0.5);
+        border-radius: 50%;
+        cursor: pointer;
+        transition: background-color 0.3s;
+      }
+
+      .indicator-dot.active {
+        background-color: white;
+      }
+
+      /* URL GAMBAR CAROUSEL 1 (C1) */
+      .c1-slide-1 {
+        background-image: url("carousell/girl-sportswear-rocks.jpg");
+        background-size: cover;
+      }
+      .c1-slide-2 {
+        background-image: url("carousell/upper-view-hipster-teenage-girl-sunglasses-snapback-turn-as.jpg");
+        background-size: cover;
+      }
+      .c1-slide-3 {
+        background-image: url("carousell/view-travel-items-inside-car-ready-trip.jpg");
+        background-size: cover;
+      }
+      .c1-slide-4 {
+        background-image: url("carousell/wet-sports-shoes-reflect-active-lifestyle-nature-generated-by-ai.jpg");
+        background-size: cover;
+      }
+      .c1-slide-5 {
+        background-image: url("carousell/portrait-happy-asian-young-woman-sitting-city.jpg");
+        background-size: cover;
+      }
+
+      /* URL GAMBAR CAROUSEL 2 (C2) */
+      .c2-slide-1 {
+        background-image: url("https://www.reebok.id/cdn/shop/files/DESKTOP_2_ec33e75a-1cfc-47c8-96ee-c0a39e1580ee.jpg?v=1763536665&width=2000");
+        background-size: cover;
+      }
+      .c2-slide-2 {
+        background-image: url("https://www.reebok.id/cdn/shop/files/DESKTOP_2_copy_2e411e0c-5982-4846-963e-62b95903ef27.jpg?v=1763536665&width=2000");
+        background-size: cover;
+      }
+      .c2-slide-3 {
+        background-image: url("https://www.reebok.id/cdn/shop/files/DESKTOP_1_51fef73f-cfc7-423a-a50a-3b6d4896ad90.jpg?v=1763536665&width=2000");
+        background-size: cover;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="w-full h-8 bg-blue-900 flex justify-between px-10 items-center">
+      <img class="hover:cursor-pointer" src="https://img.icons8.com/material-rounded/24/ffffff/chevron-left.png" width="12px" alt="Previous" />
+      <p class="text-white text-sm hover:underline">FREE SHIPPING! ON ALL ORDERS</p>
+      <img class="hover:cursor-pointer" src="https://img.icons8.com/material-rounded/24/ffffff/chevron-right.png" width="12px" alt="Next" />
+    </div>
+
+    <div class="">
+      <ul class="flex justify-end items-center px-12 py-2">
+        <li><a class="text-sm hover:bg-black/5 px-2 py-3" href="#">Indonesia</a></li>
+        <li><a class="text-sm hover:bg-black/5 px-2 py-3" href="#">Faq</a></li>
+        <li><a class="text-sm hover:bg-black/5 px-2 py-3" href="#">kebijaksanaan Pengembalian</a></li>
+        <li><a class="text-sm hover:bg-black/5 px-2 py-3" href="#">Lacak pesanan</a></li>
+        <li><a class="text-sm hover:bg-black/5 px-2 py-3" href="#">masuk / buat akun</a></li>
+      </ul>
+    </div>
+
+    <header class="flex gap-3 items-center justify-between px-10 py-7">
+      <div class="flex items-center gap-10">
+        <div>
+          <a href="index.html">
+            <img src="https://www.reebok.id/cdn/shop/files/icon-reebok-logo-white1.png?v=1712914690&width=160" width="90px" alt="Reebok Logo" />
+          </a>
+        </div>
+        <nav>
+          <ul class="flex gap-5 items-center">
+            <li><a class="font-bold tracking-wide hover:text-gray-600 transition" href="men.html">MEN</a></li>
+            <li><a class="font-bold tracking-wide hover:text-gray-600 transition" href="girl.html">WOMEN</a></li>
+            <li><a class="font-bold tracking-wide hover:text-gray-600 transition" href="kid.html">KIDS</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <nav>
+        <ul class="flex gap-5 items-center">
+          <li class="flex items-center relative">
+            <form class="w-70">
+              <input type="text" placeholder="Mencari...." class="w-full border-b border-gray-400 px-2 py-1 focus:outline-none focus:border-black" />
+            </form>
+            <img class="absolute right-2" src="https://img.icons8.com/ios-glyphs/30/search--v1.png" width="18px" alt="Search" />
+          </li>
+          <li>
+            <a href="#"><img src="https://img.icons8.com/ios-glyphs/30/marker--v1.png" width="18px" alt="Location" /></a>
+          </li>
+          <li>
+            <a href="#"><img src="https://img.icons8.com/ios-glyphs/30/user--v1.png" width="18px" alt="User" /></a>
+          </li>
+          <li>
+            <a href="#"><img src="https://img.icons8.com/ios-glyphs/30/shopping-cart--v1.png" width="18px" alt="Cart" /></a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <section class="mb-12">
+      <div class="carousel-container relative w-full h-[90vh] overflow-hidden" data-carousel="1">
+        <div class="carousel-track">
+          <div class="carousel-slide c1-slide-1 relative">
+            <img class="left-5 w-[250px] absolute" src="logo/putih.png" alt="" />
+          </div>
+          <div class="carousel-slide c1-slide-2 relative">
+            <img class="right-5 w-[250px] absolute" src="logo/image-removebg-preview (1).png" alt="" />
+          </div>
+          <div class="carousel-slide c1-slide-3 relative">
+            <img class="left-5 w-[250px] absolute" src="logo/putih.png" alt="" />
+          </div>
+          <div class="carousel-slide c1-slide-4 relative">
+            <img class="right-5 w-[250px] absolute" src="logo/putih.png" alt="" />
+          </div>
+          <div class="carousel-slide c1-slide-5 relative">
+            <img class="right-5 w-[250px] absolute" src="logo/putih.png" alt="" />
+          </div>
+        </div>
+
+        <button class="carousel-button prev absolute top-1/2 -translate-y-1/2 left-4 bg-black/50 hover:bg-black/70 text-white p-3 rounded-full shadow-lg z-10">&#10094;</button>
+        <button class="carousel-button next absolute top-1/2 -translate-y-1/2 right-4 bg-black/50 hover:bg-black/70 text-white p-3 rounded-full shadow-lg z-10">&#10095;</button>
+
+        <div class="carousel-indicators absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-3 z-10"></div>
+      </div>
+    </section>
+
+    <section class="px-8 py-6">
+      <h1 class="text-3xl font-extrabold tracking-wide">PRODUCT RECOMMENDATION</h1>
+
+      <main class="mt-12 flex justify-between items-center">
+        <div class="w-[18%] h-[400px] p-1 hover:border border-black relative hover:scale-105 transition-all 1s ease-in-out">
+          <img class="w-fit" src="https://www.reebok.id/cdn/shop/files/0888-REEC00008491-1.jpg?v=1726050164&width=990" alt="" />
+          <img class="absolute left-0 top-0 opacity-0 hover:opacity-100" src="https://www.reebok.id/cdn/shop/files/0888-REEC00008491-2.jpg?v=1726050164&width=990" alt="" />
+
+          <div class="mt-12 text-left">
+            <p class="text-xs">Reebok Classic Leather Unisex Lifestyle Shoes - White</p>
+            <code class="text-xs font-sans text-gray-400 pt-2 font-bold">SEPATUK</code>
+
+            <p class="text-sm pt-4">Rp 909.300,00</p>
+          </div>
+        </div>
+        <div class="w-[18%] h-[400px] p-1 hover:border border-black relative hover:scale-105 transition-all 1s ease-in-out">
+          <img class="w-fit" src="https://www.reebok.id/cdn/shop/files/0888-REEC00008491-1.jpg?v=1726050164&width=990" alt="" />
+          <img class="absolute left-0 top-0 opacity-0 hover:opacity-100" src="https://www.reebok.id/cdn/shop/files/0888-REEC00008491-2.jpg?v=1726050164&width=990" alt="" />
+
+          <div class="mt-12 text-left">
+            <p class="text-xs">Reebok Classic Leather Unisex Lifestyle Shoes - White</p>
+            <code class="text-xs font-sans text-gray-400 pt-2 font-bold">SEPATUK</code>
+
+            <p class="text-sm pt-4">Rp 909.300,00</p>
+          </div>
+        </div>
+        <div class="w-[18%] h-[400px] p-1 hover:border border-black relative hover:scale-105 transition-all 1s ease-in-out">
+          <img class="w-fit" src="https://www.reebok.id/cdn/shop/files/0888-REEC00008491-1.jpg?v=1726050164&width=990" alt="" />
+          <img class="absolute left-0 top-0 opacity-0 hover:opacity-100" src="https://www.reebok.id/cdn/shop/files/0888-REEC00008491-2.jpg?v=1726050164&width=990" alt="" />
+
+          <div class="mt-12 text-left">
+            <p class="text-xs">Reebok Classic Leather Unisex Lifestyle Shoes - White</p>
+            <code class="text-xs font-sans text-gray-400 pt-2 font-bold">SEPATUK</code>
+
+            <p class="text-sm pt-4">Rp 909.300,00</p>
+          </div>
+        </div>
+        <div class="w-[18%] h-[400px] p-1 hover:border border-black relative hover:scale-105 transition-all 1s ease-in-out">
+          <img class="w-fit" src="https://www.reebok.id/cdn/shop/files/0888-REEC00008491-1.jpg?v=1726050164&width=990" alt="" />
+          <img class="absolute left-0 top-0 opacity-0 hover:opacity-100" src="https://www.reebok.id/cdn/shop/files/0888-REEC00008491-2.jpg?v=1726050164&width=990" alt="" />
+
+          <div class="mt-12 text-left">
+            <p class="text-xs">Reebok Classic Leather Unisex Lifestyle Shoes - White</p>
+            <code class="text-xs font-sans text-gray-400 pt-2 font-bold">SEPATUK</code>
+
+            <p class="text-sm pt-4">Rp 909.300,00</p>
+          </div>
+        </div>
+        <div class="w-[18%] h-[400px] p-1 hover:border border-black relative hover:scale-105 transition-all 1s ease-in-out">
+          <img class="w-fit" src="https://www.reebok.id/cdn/shop/files/0888-REEC00008491-1.jpg?v=1726050164&width=990" alt="" />
+          <img class="absolute left-0 top-0 opacity-0 hover:opacity-100" src="https://www.reebok.id/cdn/shop/files/0888-REEC00008491-2.jpg?v=1726050164&width=990" alt="" />
+
+          <div class="mt-12 text-left">
+            <p class="text-xs">Reebok Classic Leather Unisex Lifestyle Shoes - White</p>
+            <code class="text-xs font-sans text-gray-400 pt-2 font-bold">SEPATUK</code>
+
+            <p class="text-sm pt-4">Rp 909.300,00</p>
+          </div>
+        </div>
+      </main>
+    </section>
+
+    <section class="mt-12">
+      <div class="carousel-container relative w-full h-[50vh] overflow-hidden mx-auto shadow-xl" data-carousel="2">
+        <div class="carousel-track">
+          <div class="carousel-slide c2-slide-1 text-white p-10 bg-cover bg-center"></div>
+          <div class="carousel-slide c2-slide-2 text-white p-10 bg-cover bg-center"></div>
+          <div class="carousel-slide c2-slide-3 text-white p-10 bg-cover bg-center"></div>
+        </div>
+
+        <button class="carousel-button prev absolute top-1/2 -translate-y-1/2 left-4 bg-black/50 hover:bg-black/70 text-white p-3 rounded-full shadow-lg z-10">&#10094;</button>
+        <button class="carousel-button next absolute top-1/2 -translate-y-1/2 right-4 bg-black/50 hover:bg-black/70 text-white p-3 rounded-full shadow-lg z-10">&#10095;</button>
+
+        <div class="carousel-indicators absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-3 z-10"></div>
+      </div>
+    </section>
+
+    <!-- alllll -->
+    <section class="mt-12">
+      <div class="flex justify-evenly">
+        <div class="">
+          <img class="w-[350px]" src="https://www.reebok.id/cdn/shop/collections/Men_Category_Banner.webp?v=1713928485&width=535" alt="" />
+          <p class="text-md underline text-black hover:bg-black w-fit my-5 hover:text-white">joging</p>
+        </div>
+        <div class="">
+          <img class="w-[350px]" src="https://www.reebok.id/cdn/shop/collections/Women-New-Banner.jpg?v=1713928516&width=535" alt="" />
+          <p class="text-md underline text-black hover:bg-black w-fit my-5 hover:text-white">joging</p>
+        </div>
+        <div class="">
+          <img class="w-[350px]" src="https://www.reebok.id/cdn/shop/collections/Kids-New-Banner.jpg?v=1713928536&width=535" alt="" />
+          <p class="text-md underline text-black hover:bg-black w-fit my-5 hover:text-white">joging</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- plus -->
+    <section class="px-8 py-6">
+      <h1 class="text-3xl font-extrabold tracking-wide">NEW ARRIPAL</h1>
+
+      <main class="mt-12 flex justify-between items-center">
+        <div class="w-[18%] h-[400px] p-1 hover:border border-black relative hover:scale-105 transition-all 1s ease-in-out">
+          <img class="w-fit" src="https://www.reebok.id/cdn/shop/files/0888-REEUBP2570BL-1.jpg?v=1756894500&width=990" alt="" />
+          <img class="absolute left-0 top-0 opacity-0 hover:opacity-100" src="https://www.reebok.id/cdn/shop/files/0888-REEUBP2570BL-2.jpg?v=1756894500&width=990" alt="" />
+
+          <div class="mt-12 text-left">
+            <p class="text-xs">Reebok Clayton Backpack Unisex Bag - Black</p>
+            <code class="text-xs font-sans text-gray-400 pt-2 font-bold">TAS </code>
+
+            <p class="text-sm pt-4">Rp 279.300,00</p>
+          </div>
+        </div>
+        <div class="w-[18%] h-[400px] p-1 hover:border border-black relative hover:scale-105 transition-all 1s ease-in-out">
+          <img class="w-fit" src="https://www.reebok.id/cdn/shop/files/0888-REEC00008491-1.jpg?v=1726050164&width=990" alt="" />
+          <img class="absolute left-0 top-0 opacity-0 hover:opacity-100" src="https://www.reebok.id/cdn/shop/files/0888-REEC00008491-2.jpg?v=1726050164&width=990" alt="" />
+
+          <div class="mt-12 text-left">
+            <p class="text-xs">Reebok Classic Leather Unisex Lifestyle Shoes - White</p>
+            <code class="text-xs font-sans text-gray-400 pt-2 font-bold">SEPATUK</code>
+
+            <p class="text-sm pt-4">Rp 909.300,00</p>
+          </div>
+        </div>
+        <div class="w-[18%] h-[400px] p-1 hover:border border-black relative hover:scale-105 transition-all 1s ease-in-out">
+          <img class="w-fit" src="https://www.reebok.id/cdn/shop/files/0888-REEC00008491-1.jpg?v=1726050164&width=990" alt="" />
+          <img class="absolute left-0 top-0 opacity-0 hover:opacity-100" src="https://www.reebok.id/cdn/shop/files/0888-REEC00008491-2.jpg?v=1726050164&width=990" alt="" />
+
+          <div class="mt-12 text-left">
+            <p class="text-xs">Reebok Classic Leather Unisex Lifestyle Shoes - White</p>
+            <code class="text-xs font-sans text-gray-400 pt-2 font-bold">SEPATUK</code>
+
+            <p class="text-sm pt-4">Rp 909.300,00</p>
+          </div>
+        </div>
+        <div class="w-[18%] h-[400px] p-1 hover:border border-black relative hover:scale-105 transition-all 1s ease-in-out">
+          <img class="w-fit" src="https://www.reebok.id/cdn/shop/files/0888-REEC00008491-1.jpg?v=1726050164&width=990" alt="" />
+          <img class="absolute left-0 top-0 opacity-0 hover:opacity-100" src="https://www.reebok.id/cdn/shop/files/0888-REEC00008491-2.jpg?v=1726050164&width=990" alt="" />
+
+          <div class="mt-12 text-left">
+            <p class="text-xs">Reebok Classic Leather Unisex Lifestyle Shoes - White</p>
+            <code class="text-xs font-sans text-gray-400 pt-2 font-bold">SEPATUK</code>
+
+            <p class="text-sm pt-4">Rp 909.300,00</p>
+          </div>
+        </div>
+        <div class="w-[18%] h-[400px] p-1 hover:border border-black relative hover:scale-105 transition-all 1s ease-in-out">
+          <img class="w-fit" src="https://www.reebok.id/cdn/shop/files/0888-REEC00008491-1.jpg?v=1726050164&width=990" alt="" />
+          <img class="absolute left-0 top-0 opacity-0 hover:opacity-100" src="https://www.reebok.id/cdn/shop/files/0888-REEC00008491-2.jpg?v=1726050164&width=990" alt="" />
+
+          <div class="mt-12 text-left">
+            <p class="text-xs">Reebok Classic Leather Unisex Lifestyle Shoes - White</p>
+            <code class="text-xs font-sans text-gray-400 pt-2 font-bold">SEPATUK</code>
+
+            <p class="text-sm pt-4">Rp 909.300,00</p>
+          </div>
+        </div>
+      </main>
+      <div class="text-center mt-8">
+        <a class="bg-black px-6 py-3 text-white" href="#">Lihat semua</a>
+      </div>
+    </section>
+
+    <!-- baq1 -->
+    <section class="px-12 flex justify-between mt-12">
+      <!-- kirri -->
+      <div class="w-[45%]">
+        <div class="">
+          <img src="https://www.reebok.id/cdn/shop/collections/Running_Banner.jpg?v=1719387281&width=535" alt="" />
+          <p>--------</p>
+        </div>
+        <div class="">
+          <img src="https://www.reebok.id/cdn/shop/collections/Category-Banner-960x480-Blast-From-The-Past-2.jpg?v=1719387412&width=535" alt="" />
+          <p>--------</p>
+        </div>
+        <div class="pt-12">
+          <p class="font-bold">Athletic Shoes and Classic Shoes Driven by Bold Movement</p>
+          <p>
+            Whether you’re moving your body or moving ideas forward, aim to move in the direction of progress. Day after day, find time to lace up your gym shoes and get in your workout, wherever, whenever and whatever it might be. There’s
+            no one way approach fitness as long as you’re living an active life. If you’re passionate about running, weightlifting, cross training or studio workouts, Reebok has a range of athletic shoes designed to support you with
+            technology and comfort. And no matter how you move, do it with purpose and style. Reebok’s retro sneakers were born from sports out of the 80s and 90s. Then, they were gamechangers on the basketball and tennis courts, track and
+            trails. Now, they’re timelessly authentic classic shoes. Iconic since day one
+          </p>
+        </div>
+      </div>
+
+      <!-- kanan -->
+      <div class="w-[45%]">
+        <div class="">
+          <img src="https://www.reebok.id/cdn/shop/collections/Running_Banner.jpg?v=1719387281&width=535" alt="" />
+          <p>--------</p>
+        </div>
+        <div class="">
+          <img src="https://www.reebok.id/cdn/shop/collections/Category-Banner-960x480-Blast-From-The-Past-2.jpg?v=1719387412&width=535" alt="" />
+          <p>--------</p>
+        </div>
+        <div class="pt-12">
+          <p class="font-bold">Athletic Shoes and Classic Shoes Driven by Bold Movement</p>
+          <p>
+            Whether you’re moving your body or moving ideas forward, aim to move in the direction of progress. Day after day, find time to lace up your gym shoes and get in your workout, wherever, whenever and whatever it might be. There’s
+            no one way approach fitness as long as you’re living an active life. If you’re passionate about running, weightlifting, cross training or studio workouts, Reebok has a range of athletic shoes designed to support you with
+            technology and comfort. And no matter how you move, do it with purpose and style. Reebok’s retro sneakers were born from sports out of the 80s and 90s. Then, they were gamechangers on the basketball and tennis courts, track and
+            trails. Now, they’re timelessly authentic classic shoes. Iconic since day one
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- merah -->
+    <footer class="font-sans mt-12">
+      <div class="bg-[#d52b2b] text-white py-10 md:py-16 px-6 md:px-12 flex flex-col md:flex-row justify-between items-center md:items-start">
+        <div class="mb-6 md:mb-0 md:w-1/3">
+          <h3 class="text-3xl font-extrabold tracking-tight mb-2 uppercase">Mail Magazine</h3>
+          <p class="text-sm">We'll make sure you're the first to know about new arrivals and sales!</p>
+        </div>
+
+        <div class="md:w-1/3 flex flex-col items-start">
+          <div class="w-full flex mb-2">
+            <input type="email" placeholder="Enter email address*" class="w-full py-3 px-4 text-sm text-gray-800 focus:outline-none" />
+            <button class="bg-black text-white px-6 text-sm font-bold hover:bg-gray-800 transition duration-200">Subscribe</button>
+          </div>
+          <p class="text-xs mt-2">
+            By signing up, you agree to our
+            <a href="#" class="underline hover:no-underline">Terms & Privacy Policy</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="bg-white py-12 px-6 md:px-18 flex flex-col md:flex-row justify-between md:w-[70%] m-auto border-b border-gray-200">
+        <div class="mb-8 md:mb-0 w-full md:w-1/3 lg:w-1/4">
+          <h4 class="text-base font-bold tracking-wider uppercase mb-4 text-gray-900">Inside Reebok</h4>
+          <ul class="space-y-2 text-sm text-gray-700">
+            <li><a href="#" class="hover:text-black hover:underline transition">Tentang Kami</a></li>
+            <li><a href="#" class="hover:text-black hover:underline transition">Terms and Conditions</a></li>
+            <li><a href="#" class="hover:text-black hover:underline transition">Privacy Policy</a></li>
+          </ul>
+        </div>
+
+        <div class="mb-8 md:mb-0 w-full md:w-1/3 lg:w-1/4">
+          <h4 class="text-base font-bold tracking-wider uppercase mb-4 text-gray-900">Orders</h4>
+          <ul class="space-y-2 text-sm text-gray-700">
+            <li><a href="#" class="hover:text-black hover:underline transition">Lacak Pesanan</a></li>
+            <li><a href="#" class="hover:text-black hover:underline transition">Wishlist Saya</a></li>
+          </ul>
+        </div>
+
+        <div class="w-full md:w-1/3 lg:w-1/4">
+          <h4 class="text-base font-bold tracking-wider uppercase mb-4 text-gray-900">Need Help</h4>
+          <ul class="space-y-2 text-sm text-gray-700">
+            <li><a href="#" class="hover:text-black hover:underline transition">FAQ</a></li>
+            <li><a href="#" class="hover:text-black hover:underline transition">Panduan Ukuran</a></li>
+            <li><a href="#" class="hover:text-black hover:underline transition">Kebijakan Pengembalian</a></li>
+            <li><a href="#" class="hover:text-black hover:underline transition">Kontak Kami</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bg-[#2a437a] text-white py-4 px-6 md:px-12 flex justify-center text-sm">
+        <a href="#" class="mx-4 hover:underline">Syarat & Ketentuan</a>
+        <span class="text-gray-400">|</span>
+        <a href="#" class="mx-4 hover:underline">Kebijakan Privasi</a>
+      </div>
+
+      <div class="fixed bottom-6 right-6 z-50">
+        <div class="bg-black text-white p-3 rounded-full shadow-lg hover:opacity-80 transition cursor-pointer">
+          <img src="https://img.icons8.com/material-rounded/24/ffffff/speech-bubble--v1.png" width="24" alt="Chat" />
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      class Carousel {
+        constructor(container) {
+          this.container = container;
+          this.track = container.querySelector(".carousel-track");
+          this.slides = container.querySelectorAll(".carousel-slide");
+          this.prevButton = container.querySelector(".carousel-button.prev");
+          this.nextButton = container.querySelector(".carousel-button.next");
+          this.indicatorsContainer = container.querySelector(".carousel-indicators");
+
+          this.totalSlides = this.slides.length;
+          this.currentIndex = 0;
+          this.autoplayInterval = null;
+          this.intervalTime = 4000;
+
+          this.initialize();
+        }
+
+        initialize() {
+          this.initializeIndicators();
+          this.attachEvents();
+          this.startAutoplay();
+        }
+
+        initializeIndicators() {
+          for (let i = 0; i < this.totalSlides; i++) {
+            const dot = document.createElement("div");
+            dot.classList.add("indicator-dot");
+            dot.addEventListener("click", () => {
+              this.scrollToSlide(i);
+              this.resetAutoplay();
+            });
+            this.indicatorsContainer.appendChild(dot);
+          }
+          this.updateIndicators();
+        }
+
+        updateIndicators() {
+          const dots = this.indicatorsContainer.querySelectorAll(".indicator-dot");
+          dots.forEach((dot, index) => {
+            dot.classList.toggle("active", index === this.currentIndex);
+          });
+        }
+
+        scrollToSlide(index) {
+          if (index >= 0 && index < this.totalSlides) {
+            this.currentIndex = index;
+            const offset = this.currentIndex * this.track.clientWidth;
+            this.track.scrollTo({ left: offset, behavior: "smooth" });
+          }
+          this.updateIndicators();
+        }
+
+        moveSlide(direction) {
+          let newIndex = this.currentIndex + direction;
+
+          if (newIndex >= this.totalSlides) {
+            newIndex = 0;
+          } else if (newIndex < 0) {
+            newIndex = this.totalSlides - 1;
+          }
+          this.scrollToSlide(newIndex);
+        }
+
+        startAutoplay() {
+          if (this.autoplayInterval) clearInterval(this.autoplayInterval);
+
+          this.autoplayInterval = setInterval(() => {
+            this.moveSlide(1);
+          }, this.intervalTime);
+        }
+
+        resetAutoplay() {
+          clearInterval(this.autoplayInterval);
+          this.startAutoplay();
+        }
+
+        attachEvents() {
+          this.prevButton.addEventListener("click", () => {
+            this.moveSlide(-1);
+            this.resetAutoplay();
+          });
+          this.nextButton.addEventListener("click", () => {
+            this.moveSlide(1);
+            this.resetAutoplay();
+          });
+
+          this.track.addEventListener("scroll", () => {
+            const scrollPosition = this.track.scrollLeft;
+            const newIndex = Math.round(scrollPosition / this.track.clientWidth);
+
+            if (newIndex !== this.currentIndex) {
+              this.currentIndex = newIndex;
+              this.updateIndicators();
+              this.resetAutoplay();
+            }
+          });
+        }
+      }
+
+      window.addEventListener("load", () => {
+        const allCarousels = document.querySelectorAll(".carousel-container");
+
+        allCarousels.forEach((container) => {
+          new Carousel(container);
+        });
+      });
+    </script>
+  </body>
+</html>

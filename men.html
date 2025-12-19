@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Men's Products</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-white text-gray-900">
+    <div class="shadow-lg">
+      <div class="w-full h-8 bg-blue-900 flex justify-between px-10 items-center">
+        <img class="hover:cursor-pointer" src="https://img.icons8.com/material-rounded/24/ffffff/chevron-left.png" width="12px" alt="Previous" />
+        <p class="text-white text-sm hover:underline">FREE SHIPPING! ON ALL ORDERS</p>
+        <img class="hover:cursor-pointer" src="https://img.icons8.com/material-rounded/24/ffffff/chevron-right.png" width="12px" alt="Next" />
+      </div>
+
+      <div class="">
+        <ul class="flex justify-end items-center px-12 py-2">
+          <li><a class="text-sm hover:bg-black/5 px-2 py-3" href="#">Indonesia</a></li>
+          <li><a class="text-sm hover:bg-black/5 px-2 py-3" href="#">Faq</a></li>
+          <li><a class="text-sm hover:bg-black/5 px-2 py-3" href="#">kebijaksanaan Pengembalian</a></li>
+          <li><a class="text-sm hover:bg-black/5 px-2 py-3" href="#">Lacak pesanan</a></li>
+          <li><a class="text-sm hover:bg-black/5 px-2 py-3" href="#">masuk / buat akun</a></li>
+        </ul>
+      </div>
+
+      <header class="flex gap-3 items-center justify-between px-10 py-7">
+        <div class="flex items-center gap-10">
+          <div>
+            <a href="index.html">
+              <img src="https://www.reebok.id/cdn/shop/files/icon-reebok-logo-white1.png?v=1712914690&width=160" width="90px" alt="Reebok Logo" />
+            </a>
+          </div>
+          <nav>
+            <ul class="flex gap-5 items-center">
+              <li><a class="font-bold tracking-wide hover:text-gray-600 transition" href="men.html">MEN</a></li>
+              <li><a class="font-bold tracking-wide hover:text-gray-600 transition" href="girl.html">WOMEN</a></li>
+              <li><a class="font-bold tracking-wide hover:text-gray-600 transition" href="kid.html">KIDS</a></li>
+            </ul>
+          </nav>
+        </div>
+
+        <nav>
+          <ul class="flex gap-5 items-center">
+            <li class="flex items-center relative">
+              <form class="w-70">
+                <input type="text" placeholder="Mencari...." class="w-full border-b border-gray-400 px-2 py-1 focus:outline-none focus:border-black" />
+              </form>
+              <img class="absolute right-2" src="https://img.icons8.com/ios-glyphs/30/search--v1.png" width="18px" alt="Search" />
+            </li>
+            <li>
+              <a href="#"><img src="https://img.icons8.com/ios-glyphs/30/marker--v1.png" width="18px" alt="Location" /></a>
+            </li>
+            <li>
+              <a href="#"><img src="https://img.icons8.com/ios-glyphs/30/user--v1.png" width="18px" alt="User" /></a>
+            </li>
+            <li>
+              <a href="#"><img src="https://img.icons8.com/ios-glyphs/30/shopping-cart--v1.png" width="18px" alt="Cart" /></a>
+            </li>
+          </ul>
+        </nav>
+      </header>
+    </div>
+    <!-- pulang -->
+    <div class="mb-6 mt-1 px-12">
+      <a class="text-md text-black px-5 underline" href="index.html">Balik</a><span>/</span><a class="text-md text-black px-5 underline" href="index.html">sama aja</a><span>/</span
+      ><a class="text-md text-black px-5 underline" href="index.html">Men's product</a>
+    </div>
+    <!-- HEADER -->
+    <header class="">
+      <div class="max-w-7xl mt-3 mb-3 bg-gray-200 w-full px-8">
+        <h1 class="text-5xl py-12 font-bold">ALL MEN'S PRODUCTS</h1>
+      </div>
+      <div class="flex justify-between px-8">
+        <div class=""></div>
+        <select class="border px-3 py-2 text-sm pb-2">
+          <option>Best Sellers</option>
+          <option>Price: Low to High</option>
+          <option>Price: High to Low</option>
+        </select>
+      </div>
+    </header>
+
+    <!-- MAIN -->
+    <main class="max-w-7xl h-screen mx-auto px-12 py-8 grid grid-cols-1 lg:grid-cols-[250px_1fr] gap-8">
+      <!-- SIDEBAR -->
+      <aside class="text-sm">
+        <!-- FILTER ITEM -->
+        <div class="">
+          <!-- gendeng -->
+          <button onclick="toggleFilter(this)" class="w-full flex items-center justify-between text-sm font-semibold">
+            <span class="text-md">Gender</span>
+            <span class="text-xl font-light">+</span>
+          </button>
+
+          <div class="mt-3 space-y-2 hidden">
+            <label class="flex items-center gap-2 text-sm">
+              <input type="checkbox" />
+              Men
+            </label>
+            <label class="flex items-center gap-2 text-sm">
+              <input type="checkbox" />
+              Women
+            </label>
+            <p class="border-b"></p>
+          </div>
+        </div>
+        <div>
+          <!-- gendeng -->
+          <button onclick="toggleFilter(this)" class="w-full flex items-center justify-between text-sm font-semibold">
+            <span class="text-md">Product type</span>
+            <span class="text-xl font-light">+</span>
+          </button>
+
+          <div class="mt-3 space-y-2 hidden">
+            <label class="flex items-center gap-2 text-sm">
+              <input type="checkbox" />
+              Akssoris
+            </label>
+            <label class="flex items-center gap-2 text-sm">
+              <input type="checkbox" />
+              apparel
+            </label>
+            <label class="flex items-center gap-2 text-sm">
+              <input type="checkbox" />
+              sendal
+            </label>
+            <label class="flex items-center gap-2 text-sm">
+              <input type="checkbox" />
+              sepatu
+            </label>
+            <p class="border-b"></p>
+          </div>
+        </div>
+        <div class="">
+          <!-- gendeng -->
+          <button onclick="toggleFilter(this)" class="w-full flex items-center justify-between text-sm font-semibold">
+            <span class="text-md">Gender</span>
+            <span class="text-xl font-light">+</span>
+          </button>
+
+          <div class="mt-3 space-y-2 hidden">
+            <label class="flex items-center gap-2 text-sm">
+              <input type="checkbox" />
+              Men
+            </label>
+            <label class="flex items-center gap-2 text-sm">
+              <input type="checkbox" />
+              Women
+            </label>
+            <p class="border-b"></p>
+          </div>
+        </div>
+        <div>
+          <!-- gendeng -->
+          <button onclick="toggleFilter(this)" class="w-full flex items-center justify-between text-sm font-semibold">
+            <span class="text-md">Product type</span>
+            <span class="text-xl font-light">+</span>
+          </button>
+
+          <div class="mt-3 space-y-2 hidden">
+            <label class="flex items-center gap-2 text-sm">
+              <input type="checkbox" />
+              Akssoris
+            </label>
+            <label class="flex items-center gap-2 text-sm">
+              <input type="checkbox" />
+              apparel
+            </label>
+            <label class="flex items-center gap-2 text-sm">
+              <input type="checkbox" />
+              sendal
+            </label>
+            <label class="flex items-center gap-2 text-sm">
+              <input type="checkbox" />
+              sepatu
+            </label>
+            <p class="border-b"></p>
+          </div>
+        </div>
+        <div class="">
+          <!-- gendeng -->
+          <button onclick="toggleFilter(this)" class="w-full flex items-center justify-between text-sm font-semibold">
+            <span class="text-md">Gender</span>
+            <span class="text-xl font-light">+</span>
+          </button>
+
+          <div class="mt-3 space-y-2 hidden">
+            <label class="flex items-center gap-2 text-sm">
+              <input type="checkbox" />
+              Men
+            </label>
+            <label class="flex items-center gap-2 text-sm">
+              <input type="checkbox" />
+              Women
+            </label>
+            <p class="border-b"></p>
+          </div>
+        </div>
+        <div>
+          <!-- gendeng -->
+          <button onclick="toggleFilter(this)" class="w-full flex items-center justify-between text-sm font-semibold">
+            <span class="text-md">Product type</span>
+            <span class="text-xl font-light">+</span>
+          </button>
+
+          <div class="mt-3 space-y-2 hidden">
+            <label class="flex items-center gap-2 text-sm">
+              <input type="checkbox" />
+              Akssoris
+            </label>
+            <label class="flex items-center gap-2 text-sm">
+              <input type="checkbox" />
+              apparel
+            </label>
+            <label class="flex items-center gap-2 text-sm">
+              <input type="checkbox" />
+              sendal
+            </label>
+            <label class="flex items-center gap-2 text-sm">
+              <input type="checkbox" />
+              sepatu
+            </label>
+            <p class="border-b"></p>
+          </div>
+        </div>
+      </aside>
+
+      <!-- PRODUCT -->
+      <section class="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
+        <!-- CARD -->
+        <div class="group relative">
+          <img src="https://www.reebok.id/cdn/shop/files/0888-REER00262484-1.jpg?v=1765220581&width=990" alt="" class="w-full bg-gray-100" />
+          <img src="https://www.reebok.id/cdn/shop/files/0888-REER00262484-2.jpg?v=1765220581&width=990" alt="" class="w-full bg-gray-100 absolute top-0 left-0 opacity-0 hover:opacity-100" />
+          <button class="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition">♡</button>
+          <div class="mt-3 text-sm">
+            <p class="font-medium">Reebok Men's Shoes</p>
+            <p class="text-gray-600">Rp 1.099.000</p>
+          </div>
+        </div>
+        <!-- CARD -->
+        <div class="group relative">
+          <img src="https://www.reebok.id/cdn/shop/files/0888-REER00262484-1.jpg?v=1765220581&width=990" alt="" class="w-full bg-gray-100" />
+          <img src="https://www.reebok.id/cdn/shop/files/0888-REER00262484-2.jpg?v=1765220581&width=990" alt="" class="w-full bg-gray-100 absolute top-0 left-0 opacity-0 hover:opacity-100" />
+          <button class="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition">♡</button>
+          <div class="mt-3 text-sm">
+            <p class="font-medium">Reebok Men's Shoes</p>
+            <p class="text-gray-600">Rp 1.099.000</p>
+          </div>
+        </div>
+        <!-- CARD -->
+        <div class="group relative">
+          <img src="https://www.reebok.id/cdn/shop/files/0888-REER00262484-1.jpg?v=1765220581&width=990" alt="" class="w-full bg-gray-100" />
+          <img src="https://www.reebok.id/cdn/shop/files/0888-REER00262484-2.jpg?v=1765220581&width=990" alt="" class="w-full bg-gray-100 absolute top-0 left-0 opacity-0 hover:opacity-100" />
+          <button class="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition">♡</button>
+          <div class="mt-3 text-sm">
+            <p class="font-medium">Reebok Men's Shoes</p>
+            <p class="text-gray-600">Rp 1.099.000</p>
+          </div>
+        </div>
+        <!-- CARD -->
+        <div class="group relative">
+          <img src="https://www.reebok.id/cdn/shop/files/0888-REER00262484-1.jpg?v=1765220581&width=990" alt="" class="w-full bg-gray-100" />
+          <img src="https://www.reebok.id/cdn/shop/files/0888-REER00262484-2.jpg?v=1765220581&width=990" alt="" class="w-full bg-gray-100 absolute top-0 left-0 opacity-0 hover:opacity-100" />
+          <button class="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition">♡</button>
+          <div class="mt-3 text-sm">
+            <p class="font-medium">Reebok Men's Shoes</p>
+            <p class="text-gray-600">Rp 1.099.000</p>
+          </div>
+        </div>
+        <!-- CARD -->
+        <div class="group relative">
+          <img src="https://www.reebok.id/cdn/shop/files/0888-REER00262484-1.jpg?v=1765220581&width=990" alt="" class="w-full bg-gray-100" />
+          <img src="https://www.reebok.id/cdn/shop/files/0888-REER00262484-2.jpg?v=1765220581&width=990" alt="" class="w-full bg-gray-100 absolute top-0 left-0 opacity-0 hover:opacity-100" />
+          <button class="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition">♡</button>
+          <div class="mt-3 text-sm">
+            <p class="font-medium">Reebok Men's Shoes</p>
+            <p class="text-gray-600">Rp 1.099.000</p>
+          </div>
+        </div>
+        <!-- CARD -->
+        <div class="group relative">
+          <img src="https://www.reebok.id/cdn/shop/files/0888-REER00262484-1.jpg?v=1765220581&width=990" alt="" class="w-full bg-gray-100" />
+          <img src="https://www.reebok.id/cdn/shop/files/0888-REER00262484-2.jpg?v=1765220581&width=990" alt="" class="w-full bg-gray-100 absolute top-0 left-0 opacity-0 hover:opacity-100" />
+          <button class="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition">♡</button>
+          <div class="mt-3 text-sm">
+            <p class="font-medium">Reebok Men's Shoes</p>
+            <p class="text-gray-600">Rp 1.099.000</p>
+          </div>
+        </div>
+
+        <!-- COPY CARD -->
+        <div class="group relative">
+          <img src="https://www.reebok.id/cdn/shop/files/0888-REEU3PARV24D-1.jpg?v=1764760788&width=990" alt="" class="w-full bg-gray-100" />
+          <img src="https://www.reebok.id/cdn/shop/files/0888-REEU3PARV24D-2.jpg?v=1764760788&width=990" alt="" class="w-full bg-gray-100 absolute top-0 left-0 opacity-0 hover:opacity-100" />
+          <button class="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition">♡</button>
+          <div class="mt-3 text-sm">
+            <p class="font-medium">Reebok 3P Ankle Rev Unisex Socks - Multicolor</p>
+            <p class="text-gray-600">Rp 139.000,00</p>
+          </div>
+        </div>
+        <div class="group relative">
+          <img src="https://www.reebok.id/cdn/shop/files/0888-REEU3PARV24D-1.jpg?v=1764760788&width=990" alt="" class="w-full bg-gray-100" />
+          <img src="https://www.reebok.id/cdn/shop/files/0888-REEU3PARV24D-2.jpg?v=1764760788&width=990" alt="" class="w-full bg-gray-100 absolute top-0 left-0 opacity-0 hover:opacity-100" />
+          <button class="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition">♡</button>
+          <div class="mt-3 text-sm">
+            <p class="font-medium">Reebok 3P Ankle Rev Unisex Socks - Multicolor</p>
+            <p class="text-gray-600">Rp 139.000,00</p>
+          </div>
+        </div>
+        <div class="group relative">
+          <img src="https://www.reebok.id/cdn/shop/files/0888-REEU3PARV24D-1.jpg?v=1764760788&width=990" alt="" class="w-full bg-gray-100" />
+          <img src="https://www.reebok.id/cdn/shop/files/0888-REEU3PARV24D-2.jpg?v=1764760788&width=990" alt="" class="w-full bg-gray-100 absolute top-0 left-0 opacity-0 hover:opacity-100" />
+          <button class="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition">♡</button>
+          <div class="mt-3 text-sm">
+            <p class="font-medium">Reebok 3P Ankle Rev Unisex Socks - Multicolor</p>
+            <p class="text-gray-600">Rp 139.000,00</p>
+          </div>
+        </div>
+        <div class="group relative">
+          <img src="https://www.reebok.id/cdn/shop/files/0888-REEU3PARV24D-1.jpg?v=1764760788&width=990" alt="" class="w-full bg-gray-100" />
+          <img src="https://www.reebok.id/cdn/shop/files/0888-REEU3PARV24D-2.jpg?v=1764760788&width=990" alt="" class="w-full bg-gray-100 absolute top-0 left-0 opacity-0 hover:opacity-100" />
+          <button class="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition">♡</button>
+          <div class="mt-3 text-sm">
+            <p class="font-medium">Reebok 3P Ankle Rev Unisex Socks - Multicolor</p>
+            <p class="text-gray-600">Rp 139.000,00</p>
+          </div>
+        </div>
+        <div class="group relative">
+          <img src="https://www.reebok.id/cdn/shop/files/0888-REEU3PARV24D-1.jpg?v=1764760788&width=990" alt="" class="w-full bg-gray-100" />
+          <img src="https://www.reebok.id/cdn/shop/files/0888-REEU3PARV24D-2.jpg?v=1764760788&width=990" alt="" class="w-full bg-gray-100 absolute top-0 left-0 opacity-0 hover:opacity-100" />
+          <button class="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition">♡</button>
+          <div class="mt-3 text-sm">
+            <p class="font-medium">Reebok 3P Ankle Rev Unisex Socks - Multicolor</p>
+            <p class="text-gray-600">Rp 139.000,00</p>
+          </div>
+        </div>
+        <div class="group relative">
+          <img src="https://www.reebok.id/cdn/shop/files/0888-REEU3PARV24D-1.jpg?v=1764760788&width=990" alt="" class="w-full bg-gray-100" />
+          <img src="https://www.reebok.id/cdn/shop/files/0888-REEU3PARV24D-2.jpg?v=1764760788&width=990" alt="" class="w-full bg-gray-100 absolute top-0 left-0 opacity-0 hover:opacity-100" />
+          <button class="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition">♡</button>
+          <div class="mt-3 text-sm">
+            <p class="font-medium">Reebok 3P Ankle Rev Unisex Socks - Multicolor</p>
+            <p class="text-gray-600">Rp 139.000,00</p>
+          </div>
+        </div>
+
+        <!-- DUPLIKAT SESUAI KEBUTUHAN -->
+      </section>
+    </main>
+
+    <!-- merah -->
+    <footer class="font-sans mt-12">
+      <div class="bg-[#d52b2b] text-white py-10 md:py-16 px-6 md:px-12 flex flex-col md:flex-row justify-between items-center md:items-start">
+        <div class="mb-6 md:mb-0 md:w-1/3">
+          <h3 class="text-3xl font-extrabold tracking-tight mb-2 uppercase">Mail Magazine</h3>
+          <p class="text-sm">We'll make sure you're the first to know about new arrivals and sales!</p>
+        </div>
+
+        <div class="md:w-1/3 flex flex-col items-start">
+          <div class="w-full flex mb-2">
+            <input type="email" placeholder="Enter email address*" class="w-full py-3 px-4 text-sm text-gray-800 focus:outline-none" />
+            <button class="bg-black text-white px-6 text-sm font-bold hover:bg-gray-800 transition duration-200">Subscribe</button>
+          </div>
+          <p class="text-xs mt-2">
+            By signing up, you agree to our
+            <a href="#" class="underline hover:no-underline">Terms & Privacy Policy</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="bg-white py-12 px-6 md:px-18 flex flex-col md:flex-row justify-between md:w-[70%] m-auto border-b border-gray-200">
+        <div class="mb-8 md:mb-0 w-full md:w-1/3 lg:w-1/4">
+          <h4 class="text-base font-bold tracking-wider uppercase mb-4 text-gray-900">Inside Reebok</h4>
+          <ul class="space-y-2 text-sm text-gray-700">
+            <li><a href="#" class="hover:text-black hover:underline transition">Tentang Kami</a></li>
+            <li><a href="#" class="hover:text-black hover:underline transition">Terms and Conditions</a></li>
+            <li><a href="#" class="hover:text-black hover:underline transition">Privacy Policy</a></li>
+          </ul>
+        </div>
+
+        <div class="mb-8 md:mb-0 w-full md:w-1/3 lg:w-1/4">
+          <h4 class="text-base font-bold tracking-wider uppercase mb-4 text-gray-900">Orders</h4>
+          <ul class="space-y-2 text-sm text-gray-700">
+            <li><a href="#" class="hover:text-black hover:underline transition">Lacak Pesanan</a></li>
+            <li><a href="#" class="hover:text-black hover:underline transition">Wishlist Saya</a></li>
+          </ul>
+        </div>
+
+        <div class="w-full md:w-1/3 lg:w-1/4">
+          <h4 class="text-base font-bold tracking-wider uppercase mb-4 text-gray-900">Need Help</h4>
+          <ul class="space-y-2 text-sm text-gray-700">
+            <li><a href="#" class="hover:text-black hover:underline transition">FAQ</a></li>
+            <li><a href="#" class="hover:text-black hover:underline transition">Panduan Ukuran</a></li>
+            <li><a href="#" class="hover:text-black hover:underline transition">Kebijakan Pengembalian</a></li>
+            <li><a href="#" class="hover:text-black hover:underline transition">Kontak Kami</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bg-[#2a437a] text-white py-4 px-6 md:px-12 flex justify-center text-sm">
+        <a href="#" class="mx-4 hover:underline">Syarat & Ketentuan</a>
+        <span class="text-gray-400">|</span>
+        <a href="#" class="mx-4 hover:underline">Kebijakan Privasi</a>
+      </div>
+
+      <div class="fixed bottom-6 right-6 z-50">
+        <div class="bg-black text-white p-3 rounded-full shadow-lg hover:opacity-80 transition cursor-pointer">
+          <img src="https://img.icons8.com/material-rounded/24/ffffff/speech-bubble--v1.png" width="24" alt="Chat" />
+        </div>
+      </div>
+    </footer>
+    <script>
+      function toggleFilter(btn) {
+        const content = btn.nextElementSibling;
+        const icon = btn.querySelector("span:last-child");
+
+        content.classList.toggle("hidden");
+        icon.textContent = content.classList.contains("hidden") ? "+" : "−";
+      }
+    </script>
+  </body>
+</html>
